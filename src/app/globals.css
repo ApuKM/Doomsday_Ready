@@ -1,15 +1,26 @@
 @import "tailwindcss";
+@import "@heroui/styles"; 
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0b0f19;
+  --surface: #151c2c;
+  --primary: #e63946;
+  --accent: #f5b942;
+  --foreground: #f1f5f9;
+  --muted: #94a3b8;
+  --success: #22c55e;
+  --border: #293449;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-success: var(--success);
+  --color-border: var(--border);
 }
 
 @media (prefers-color-scheme: dark) {
