@@ -5,8 +5,8 @@ import Navbar from "@/components/homepage/Navbar";
 import Footer from "@/components/homepage/Footer";
 
 const poppins = Poppins({
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
   subsets: ["latin"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
 
 export const metadata: Metadata = {
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${poppins.className} h-full antialiased`}>
+    <html lang="en" className={`${poppins.className} h-full antialiased dark:`} data-theme="dark">
       <body className="min-h-full flex flex-col">
         <Navbar />
         {children}

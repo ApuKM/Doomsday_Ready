@@ -163,72 +163,76 @@ export default function Navbar() {
         </Link>
 
         {/* ── Desktop Nav Links ── */}
-        <ul className="hidden md:flex items-center gap-1 text-sm font-medium">
-          {links.map(({ label, href }) => {
-            const active = isActive(href);
-            return (
-              <li key={href}>
+        <div className="flex items-center gap-10">
+          <ul className="hidden md:flex items-center gap-1 text-sm font-medium">
+            {links.map(({ label, href }) => {
+              const active = isActive(href);
+              return (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    aria-current={active ? "page" : undefined}
+                    className={[
+                      "relative px-3.5 py-2 rounded-md transition-colors duration-200",
+                      "after:absolute after:inset-x-3.5 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-primary after:transition-transform after:duration-200",
+                      active
+                        ? "text-foreground after:scale-x-100"
+                        : "text-muted hover:text-foreground after:scale-x-0 hover:after:scale-x-100",
+                    ].join(" ")}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          {/* ── Desktop Auth Area ── */}
+          <div className="hidden md:flex items-center gap-3">
+            {isPending ? (
+              <div
+                aria-hidden="true"
+                className="h-9 w-24 animate-pulse rounded-md bg-surface border border-border"
+              />
+            ) : user ? (
+              <>
                 <Link
-                  href={href}
-                  aria-current={active ? "page" : undefined}
-                  className={[
-                    "relative px-3.5 py-2 rounded-md transition-colors duration-200",
-                    "after:absolute after:inset-x-3.5 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-primary after:transition-transform after:duration-200",
-                    active
-                      ? "text-foreground after:scale-x-100"
-                      : "text-muted hover:text-foreground after:scale-x-0 hover:after:scale-x-100",
-                  ].join(" ")}
+                  href={
+                    userRole === "admin" ? "/dashboard/admin" : "/dashboard"
+                  }
+                  className="flex items-center gap-2.5 rounded-full bg-surface border border-border py-1 pl-1.5 pr-3.5 text-sm text-foreground transition-colors hover:border-accent/60"
                 >
-                  {label}
+                  <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-primary/15 text-xs font-bold text-accent">
+                    {initial}
+                    <span
+                      title="Online"
+                      className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full bg-success ring-2 ring-surface"
+                    />
+                  </span>
+                  <span className="max-w-28 truncate font-medium">
+                    {firstName}
+                  </span>
                 </Link>
-              </li>
-            );
-          })}
-        </ul>
 
-        {/* ── Desktop Auth Area ── */}
-        <div className="hidden md:flex items-center gap-3">
-          {isPending ? (
-            <div
-              aria-hidden="true"
-              className="h-9 w-24 animate-pulse rounded-md bg-surface border border-border"
-            />
-          ) : user ? (
-            <>
+                <Button
+                  variant="danger-soft"
+                  size="sm"
+                  isDisabled={isSigningOut}
+                  onClick={handleLogOut}
+                  className="border border-border bg-surface text-muted hover:text-foreground hover:border-primary/50 text-sm font-medium transition-colors"
+                >
+                  {isSigningOut ? "Signing out..." : "Sign Out"}
+                </Button>
+              </>
+            ) : (
               <Link
-                href={userRole === "admin" ? "/dashboard/admin" : "/dashboard"}
-                className="flex items-center gap-2.5 rounded-full bg-surface border border-border py-1 pl-1.5 pr-3.5 text-sm text-foreground transition-colors hover:border-accent/60"
+                href="/auth/login"
+                className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-5 text-sm font-semibold text-foreground transition-all duration-200 hover:bg-primary/90 hover:shadow-[0_0_24px_rgba(230,57,70,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
-                <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-primary/15 text-xs font-bold text-accent">
-                  {initial}
-                  <span
-                    title="Online"
-                    className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full bg-success ring-2 ring-surface"
-                  />
-                </span>
-                <span className="max-w-28 truncate font-medium">
-                  {firstName}
-                </span>
+                Login
               </Link>
-
-              <Button
-                variant="danger-soft"
-                size="sm"
-                isDisabled={isSigningOut}
-                onClick={handleLogOut}
-                className="border border-border bg-surface text-muted hover:text-foreground hover:border-primary/50 text-sm font-medium transition-colors"
-              >
-                {isSigningOut ? "Signing out..." : "Sign Out"}
-              </Button>
-            </>
-          ) : (
-            <Link
-              href="/auth/login"
-              className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-5 text-sm font-semibold text-foreground transition-all duration-200 hover:bg-primary/90 hover:shadow-[0_0_24px_rgba(230,57,70,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              Login
-            </Link>
-          )}
+            )}
+          </div>
         </div>
 
         {/* ── Mobile Hamburger ── */}
